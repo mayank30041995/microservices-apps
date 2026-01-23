@@ -27,3 +27,4 @@ kubectl logs posts
 kubectl delete pod posts
 
 kubectl apply -f posts-depl.yaml
+kubectl get deployments
