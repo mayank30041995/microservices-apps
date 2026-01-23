@@ -20,3 +20,10 @@ k get pods
 F:apps\infra\k8s> kubctl apply -f posts.yaml
 
 kubectl get pods
+
+kubectl describe pod posts
+kubectl exec -it posts sh
+kubectl logs posts
+kubectl delete pod posts
+
+kubectl apply -f posts-depl.yaml
