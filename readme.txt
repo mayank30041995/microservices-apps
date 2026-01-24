@@ -28,3 +28,21 @@ kubectl delete pod posts
 
 kubectl apply -f posts-depl.yaml
 kubectl get deployments
+
+# Prefered Steps to make deployments
+
+#1--- Make use leatest tag on your image tag
+    kubectl apply -f posts-depl.yaml
+    docker build -t mayanksharma/posts .
+    
+    docker login
+    docker images
+    docker tag e2b99c0aa1b8 mayank30041995/posts:latest
+    docker push mayank30041995/posts:latest
+   
+    kubectl get deployments
+    kubectl rollout  restart deployment posts-depl
+    kubectl get pods
+    kubectl logs posts-depl-8d9f4f9f4-ttwmd
+
+
