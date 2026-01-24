@@ -17,23 +17,23 @@ app.post('/events', async (req, res) => {
     console.log('Posts service down')
   }
 
-  try {
-    await axios.post('http://127.0.0.1:4001/events', event)
-  } catch (err) {
-    console.log('Comments service down')
-  }
+  // try {
+  //   await axios.post('http://127.0.0.1:4001/events', event)
+  // } catch (err) {
+  //   console.log('Comments service down')
+  // }
 
-  try {
-    await axios.post('http://127.0.0.1:4002/events', event)
-  } catch (err) {
-    console.log('Query service down')
-  }
+  // try {
+  //   await axios.post('http://127.0.0.1:4002/events', event)
+  // } catch (err) {
+  //   console.log('Query service down')
+  // }
 
-  try {
-    await axios.post('http://127.0.0.1:4003/events', event)
-  } catch (err) {
-    console.log('Moderation service down')
-  }
+  // try {
+  //   await axios.post('http://127.0.0.1:4003/events', event)
+  // } catch (err) {
+  //   console.log('Moderation service down')
+  // }
 
   res.send({ status: 'OK' })
 })
