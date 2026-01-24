@@ -53,3 +53,42 @@ kubectl get deployments
    \apps\infra\k8s>kubectl describe service posts-srv
 
 
+#  Accessing NodePort Services Posts and Event Bus
+   \apps\event-bus>docker build -t mayanksharma/event-bus . 
+   \apps\event-bus>docker tag 1a16c93ecccec977bdb4bf6de4877aa91ea0ec902242cc0dd57ddd52f8018545 mayank30041995/event-bus:latest
+   \apps\event-bus>docker push mayank30041995/event-bus:latest
+
+   \apps\infra\k8s>kubectl apply -f event-bus-depl.yaml
+   \apps\infra\k8s>kubectl get pods
+   
+
+#  Adding ClusterIP Services
+
+    F:\meadionodejs\microservices\apps\infra\k8s>kubectl apply -f event-bus-depl.yaml
+    deployment.apps/event-bus-depl unchanged
+    service/event-bus-srv created
+
+   F:\meadionodejs\microservices\apps\infra\k8s>kubectl get pods
+
+    NAME                              READY   STATUS             RESTARTS       AGE
+    event-bus-depl-559bc5457b-52cs7   0/1     ImagePullBackOff   0              18m
+    posts                             1/1     Running            1 (175m ago)   23h
+    posts-depl-8d9f4f9f4-ttwmd        1/1     Running            0              130m
+
+  F:\meadionodejs\microservices\apps\infra\k8s>kubectl get services
+
+
+  F:\meadionodejs\microservices\apps\infra\k8s>kubectl apply -f posts-depl.yaml
+    deployment.apps/posts-depl unchanged
+    service/posts-clusterip-srv created
+
+  F:\meadionodejs\microservices\apps\infra\k8s>kubectl get services
+    NAME                  TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+    event-bus-srv         ClusterIP   10.103.124.25    <none>        4005/TCP         8m2s
+    kubernetes            ClusterIP   10.96.0.1        <none>        443/TCP          7d
+    posts-clusterip-srv   ClusterIP   10.111.135.200   <none>        4005/TCP         12s
+    posts-srv             NodePort    10.104.170.106   <none>        4000:32089/TCP   103m
+
+   
+
+
