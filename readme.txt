@@ -45,4 +45,11 @@ kubectl get deployments
     kubectl get pods
     kubectl logs posts-depl-8d9f4f9f4-ttwmd
 
+#  Creating a NodePort Service
+
+   \apps\infra\k8s>dir
+   \apps\infra\k8s>kubectl apply -f posts-srv.yaml
+   \apps\infra\k8s>kubectl get services
+   \apps\infra\k8s>kubectl describe service posts-srv
+
 
