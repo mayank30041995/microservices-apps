@@ -91,4 +91,21 @@ kubectl get deployments
 
    
 
+# Updating Services Addresses
+
+\apps\event-bus>docker build -t mayank30041995/event-bus .
+                docker tag 748df6761f407470ff1573caa533b7ffef2a8f15e49b5c669af6a6d6ecf917b9 mayank30041995/event-bus:latest
+                docker push mayank30041995/event-bus:latest
+
+\apps\posts>docker build -t mayank30041995/posts .
+           >docker tag 005046d3ac2b95e115e06f8e8ed1c046830f903db1a3ceff612310736a938d95 mayank30041995/posts:latest
+\apps\posts>kubectl get deloyments
+\apps\posts>kubectl rollout restart deployment posts-depl
+\apps\posts>kubectl rollout restart deployment event-bus-depl
+\apps\posts>kubectl get pods
+            kubectl logs event-bus-depl-78dbdc44c9-mjt6p  
+            kubectl get svc
+            kubectl get svc posts-srv
+
+
 

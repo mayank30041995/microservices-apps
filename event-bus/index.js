@@ -12,7 +12,7 @@ app.post('/events', async (req, res) => {
   events.push(event)
 
   try {
-    await axios.post('http://127.0.0.1:4000/events', event)
+    axios.post('http://posts-clusterip-srv:4000/events', event)
   } catch (err) {
     console.log('Posts service down')
   }

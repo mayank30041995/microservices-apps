@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: posts
-          image: mayanksharma/posts
+          image: mayank30041995/posts
 ---
 apiVersion: v1
 kind: Service
