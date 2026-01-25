@@ -136,8 +136,36 @@ kubectl get pods -n ingress-nginx -o wide
 
 kubectl get ingress
 kubectl port-forward svc/posts-clusterip-srv 4000:4000
-
+kubectl port-forward svc/client-srv 3000:3000
+kubectl port-forward svc/query-srv 4002:4002
 
 Fir browser me visit karo:
 
 http://localhost:4000/posts
+
+
+kubectl delete pod client-depl-96f45d448-z5bb2
+
+
+docker build --no-cache -t mayank30041995/client .  
+docker push mayank30041995/client
+kubectl rollout restart deployment client-depl      
+docker rmi c763812a4530 
+
+
+
+kubectl apply -f client-depl.yaml
+kubectl delete pod -l app=client
+kubectl logs -f deployment/client-depl
+
+
+
+
+kubectl get svc -n ingress-nginx
+netstat -ano | findstr ":80"
+kubectl get pods -n ingress-nginx
+curl -H "Host: localhost" http://localhost:30500
+
+kubectl get ingress
+kubectl describe ingress ingress-srv
+kubectl logs -n ingress-nginx <controller-pod-name>
