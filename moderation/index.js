@@ -12,7 +12,7 @@ app.post('/events', async (req, res) => {
     const status = data.content.includes('orange') ? 'rejected' : 'approved'
 
     try {
-      await axios.post('http://127.0.0.1:4005/events', {
+      await axios.post('http://event-bus-srv:4005/events', {
         type: 'CommentModerated',
         data: {
           id: data.id,

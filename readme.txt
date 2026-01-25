@@ -107,5 +107,37 @@ kubectl get deployments
             kubectl get svc
             kubectl get svc posts-srv
 
+\apps\comments> docker build -t mayank30041995/comments .
+\apps\comments> docker push mayank30041995/comments
+
+\apps\query> docker build -t mayank30041995/query .
+\apps\comments> docker push mayank30041995/query
+
+\apps\query> docker build -t mayank30041995/moderation .
+\apps\comments> docker push mayank30041995/moderation
 
 
+\apps\infra\k8s>kubectl apply -f .
+                kubectl describe pod  query-depl-6bd8798d58-kgq9k
+
+\infra\k8s>kubectl get deployment
+\infra\k8s>kubectl rollout restart deployment  event-bus-depl
+
+
+\infra\k8s>kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.8.1/deploy/static/provider/baremetal/deploy.yaml
+           kubectl get pods -n ingress-nginx
+           
+\infra\k8s>kubectl apply -f ingress-srv.yaml
+
+
+Windows + Docker Desktop me sometimes 192.168.65.3 se bhi direct connect nahi hota → tab port-forward use karo:
+🔹 Step 1: Check ingress controller pod
+kubectl get pods -n ingress-nginx -o wide
+
+kubectl get ingress
+kubectl port-forward svc/posts-clusterip-srv 4000:4000
+
+
+Fir browser me visit karo:
+
+http://localhost:4000/posts
