@@ -169,3 +169,67 @@ curl -H "Host: localhost" http://localhost:30500
 kubectl get ingress
 kubectl describe ingress ingress-srv
 kubectl logs -n ingress-nginx <controller-pod-name>
+kubectl -n ingress-nginx edit svc ingress-nginx-controller
+
+http://localhost:30500/
+
+
+
+Step 2 — Reinstall ingress-nginx (Recommended official method)
+
+Run this exact command:
+
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.9.5/deploy/static/provider/cloud/deploy.yaml
+
+F:\meadionodejs\microservices\apps\infra\k8s>kubectl get pods -n ingress-nginx
+NAME                                        READY   STATUS      RESTARTS   AGE
+ingress-nginx-admission-create-hngpw        0/1     Completed   0          16m
+ingress-nginx-admission-patch-vnr8q         0/1     Completed   1          16m
+ingress-nginx-controller-679bdfb778-n68mc   1/1     Running     0          16m
+
+F:\meadionodejs\microservices\apps\infra\k8s>kubectl get svc -n ingress-nginx
+NAME                                 TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                      AGE
+ingress-nginx-controller             LoadBalancer   10.101.230.148   localhost     80:32353/TCP,443:30168/TCP   17m
+ingress-nginx-controller-admission   ClusterIP      10.110.212.56    <none>        443/TCP                      17m
+
+F:\meadionodejs\microservices\apps\infra\k8s>kubectl apply -f ingress-srv.yaml
+ingress.networking.k8s.io/ingress-srv unchanged
+
+
+F:\meadionodejs\microservices\apps\infra\k8s>kubectl logs -n ingress-nginx deploy/ingress-nginx-controller
+F:\meadionodejs\microservices\apps\infra\k8s>kubectl logs deploy/client-depl
+                                             kubectl describe ingress ingress-srv
+
+
+kubectl get nodes -o wide
+kubectl get ingress -A
+kubectl describe ingress ingress-srv -n default
+
+
+skaffold dev
+
+
+
+docker build --no-cache -t mayank30041995/client .
+docker push mayank30041995/client  
+kubectl logs deploy/client-depl
+kubectl describe svc client-srv
+kubectl exec -it deploy/client-depl -- wget -qO- http://localhost
+kubectl describe svc client-srv
+
+kubectl exec -it deploy/client-depl -- sh
+
+
+
+kubectl rollout restart deployment client-depl
+kubectl logs deploy/client-depl
+kubectl exec -it deploy/client-depl -- curl -I http://localhost
+
+kubectl logs deploy/client-depl
+
+kubectl get svc -n ingress-nginx
+kubectl get ingress ingress-srv -o yaml
+
+
+
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 80:80
